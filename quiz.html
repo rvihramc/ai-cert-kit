@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mock Exams · 5 Free AI Certifications Kit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#0a0c10;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--tx:#e8eaf0;--tx2:#9aa3b5;--tx3:#6b7488;--gold:#e8b96d;--teal:#5eead4;--rose:#fda4af;--violet:#a5b4fc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg0);color:var(--tx);font:16px/1.65 Inter,system-ui,sans-serif;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55% 45% at 88% -5%,rgba(232,185,109,.08),transparent),radial-gradient(50% 45% at 5% 105%,rgba(94,234,212,.07),transparent)}
+.wrap{max-width:880px;margin:0 auto;padding:40px 24px 80px}
+.kicker{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.pill{font:600 10.5px/1 Inter;letter-spacing:.15em;text-transform:uppercase;padding:7px 12px;border-radius:999px;border:1px solid var(--line);color:var(--tx2)}
+.pill.gold{color:var(--gold);border-color:rgba(232,185,109,.35);background:rgba(232,185,109,.07)}
+h1{font:600 34px/1.15 Fraunces;letter-spacing:-.01em;margin-bottom:10px}
+h1 em{font-style:italic;background:linear-gradient(92deg,var(--gold),#f4d8a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--tx2);max-width:640px;margin-bottom:28px}
+.modes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-bottom:34px}
+.mode{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;cursor:pointer;transition:border-color .15s,transform .15s;text-align:left;color:var(--tx);font-family:inherit}
+.mode:hover{border-color:rgba(232,185,109,.45);transform:translateY(-2px)}
+.mode .n{font:600 10.5px/1 Inter;letter-spacing:.15em;text-transform:uppercase;color:var(--gold);display:block;margin-bottom:8px}
+.mode h3{font:600 18px/1.3 Fraunces;font-style:normal;margin-bottom:6px}
+.mode p{font-size:13px;color:var(--tx2)}
+.mode .best{margin-top:10px;font:600 12px JetBrains Mono;color:var(--teal)}
+#exam{display:none}
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:28px;margin-bottom:16px}
+.qmeta{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3)}
+#timer{font-family:'JetBrains Mono';color:var(--gold)}
+.qtext{font:500 20px/1.5 Fraunces;margin-bottom:20px}
+.opt{display:block;width:100%;text-align:left;background:rgba(255,255,255,.025);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;color:var(--tx);font:15px/1.5 Inter;cursor:pointer;transition:border-color .12s}
+.opt:hover{border-color:rgba(255,255,255,.25)}
+.opt.sel{border-color:var(--gold);background:rgba(232,185,109,.08)}
+.opt.correct{border-color:var(--teal);background:rgba(94,234,212,.09)}
+.opt.wrong{border-color:var(--rose);background:rgba(253,164,175,.09)}
+.expl{display:none;margin-top:14px;padding:14px 16px;border-left:3px solid var(--gold);background:rgba(232,185,109,.06);border-radius:0 12px 12px 0;font-size:14px;color:var(--tx)}
+.expl.show{display:block}
+.nav{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+.btn{background:linear-gradient(120deg,var(--gold),#d8a556);color:#14100a;border:none;border-radius:12px;padding:13px 26px;font:700 14px Inter;cursor:pointer;letter-spacing:.02em}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--tx2)}
+.btn:hover{filter:brightness(1.08)}
+#results{text-align:center;padding:40px 20px}
+#results .big{font:650 64px Fraunces;background:linear-gradient(120deg,var(--gold),var(--teal));-webkit-background-clip:text;background-clip:text;color:transparent}
+#results .verdict{font:500 22px Fraunces;margin:8px 0 4px}
+.bars{text-align:left;max-width:520px;margin:26px auto 0;display:grid;gap:12px}
+.bar-row{font-size:13px;color:var(--tx2)}
+.bar-row .lab{display:flex;justify-content:space-between;margin-bottom:4px}
+.bar{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--gold));border-radius:99px}
+.review{margin-top:34px;text-align:left}
+.review h3{font:600 18px Fraunces;margin-bottom:12px}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:10px;font-size:14px}
+.rv b{color:var(--gold);font-weight:600}
+.rv .mine{color:var(--rose)}.rv .ans{color:var(--teal)}
+.home{position:fixed;top:18px;left:22px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-decoration:none}
+.home:hover{color:var(--gold)}
+.prog{height:5px;background:rgba(255,255,255,.07);border-radius:99px;margin:18px 0 26px;overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .3s;border-radius:99px}
+.foot{margin-top:44px;font-size:12px;color:var(--tx3);border-top:1px solid var(--line);padding-top:18px}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<a class="home" href="index.html">← Kit home</a>
+<div class="wrap">
+<header>
+  <div class="kicker"><span class="pill gold">Mock exams</span><span class="pill">5 certifications</span><span class="pill">Level: Class 10</span></div>
+  <h1>Pass all five <em>in one go</em> — practise here first</h1>
+  <p class="sub">Every real test question here comes from the same ideas as the courses. Score 80%+ on a mock and you're ready for the real thing. Explanations after every answer — mistakes teach more than guesses.</p>
+</header>
+<div id="hub" class="modes"></div>
+<div id="exam">
+  <div class="qmeta"><span id="qcount"></span><span id="timer"></span></div>
+  <div class="prog"><i id="prog" style="width:0%"></i></div>
+  <div class="qcard">
+    <div class="qmeta"><span id="qtopic"></span></div>
+    <div class="qtext" id="qtext"></div>
+    <div id="opts"></div>
+    <div class="expl" id="expl"></div>
+    <div class="nav">
+      <button class="btn ghost" id="backBtn">← Back</button>
+      <button class="btn" id="nextBtn">Check answer</button>
+    </div>
+  </div>
+</div>
+<div class="foot">Built from the official course outlines: Microsoft Learn · Google Skills (course 536) · OpenAI Academy · Anthropic's Claude Academy. Real exams may word things differently — the ideas repeat.</div>
+</div>
+<script>
+const BANK=[
+// ---------- MICROSOFT ----------
+{c:"ms",t:"AI basics",q:"Which list is in the correct order, from the BIGGEST idea to the most specific?",o:["Artificial Intelligence → Machine Learning → Deep Learning","Deep Learning → Machine Learning → Artificial Intelligence","Machine Learning → Artificial Intelligence → Deep Learning","Generative AI → Artificial Intelligence → Machine Learning"],a:0,x:"AI is the big umbrella. ML is a slice of AI that learns from data. Deep learning is a slice of ML that uses layered neural networks. Each one lives inside the previous one."},
+{c:"ms",t:"AI basics",q:"A computer learns to sort spam emails using examples labelled 'spam' and 'not spam'. This is…",o:["Supervised learning","Unsupervised learning","Reinforcement learning","Rule-based programming"],a:0,x:"Supervised learning = learning from LABELLED examples. No labels → unsupervised. Rewards and penalties → reinforcement."},
+{c:"ms",t:"AI basics",q:"A game AI learns by losing thousands of matches and getting points for winning. Which type of learning?",o:["Reinforcement learning","Supervised learning","Unsupervised learning","Clustering"],a:0,x:"Learning from rewards (points for winning) and penalties (losing) is reinforcement learning — trial and error with a score."},
+{c:"ms",t:"AI basics",q:"Predicting tomorrow's exact temperature (like 31.4°C) is an example of…",o:["Regression","Classification","Clustering","Translation"],a:0,x:"Predicting a NUMBER = regression. Predicting a CATEGORY (rain / no rain) = classification. This pair is exam gold."},
+{c:"ms",t:"AI basics",q:"A model gets 100% on its practice questions but fails on new ones. What's this called?",o:["Overfitting","Underfitting","Fine-tuning","Hallucination"],a:0,x:"Overfitting = memorised the practice set instead of learning the pattern, so new questions break it. Underfitting = too simple to learn the pattern at all."},
+{c:"ms",t:"Responsible AI",q:"Which is NOT one of Microsoft's six responsible-AI principles?",o:["Speed of response","Fairness","Accountability","Transparency"],a:0,x:"Microsoft's six: Fairness, Reliability & Safety, Privacy & Security, Inclusiveness, Transparency, Accountability. 'Speed' is not one of them."},
+{c:"ms",t:"Responsible AI",q:"An AI hiring tool rejects candidates from one town far more often than others. Which principle is being broken?",o:["Fairness","Transparency","Inclusiveness","Reliability & Safety"],a:0,x:"Fairness means AI shouldn't treat groups unfairly. Bias hidden in training data (like hiring history) is the usual cause."},
+{c:"ms",t:"Responsible AI",q:"A self-driving car system is tested endlessly for edge cases (odd weather, strange roads). This serves…",o:["Reliability & Safety","Transparency","Inclusiveness","Accountability"],a:0,x:"Reliability & Safety = the system works safely and predictably, even in weird situations — that's exactly what testing edge cases is for."},
+{c:"ms",t:"Responsible AI",q:"Making an AI app usable by people who are blind, using screen readers, follows which principle?",o:["Inclusiveness","Transparency","Fairness","Accountability"],a:0,x:"Inclusiveness = designing for people of all abilities and backgrounds. Accessibility features are the classic example."},
+{c:"ms",t:"Responsible AI",q:"A school can explain to parents HOW its AI grading tool reached a decision. This is…",o:["Transparency","Privacy & Security","Accountability","Fairness"],a:0,x:"Transparency = you can see and explain how the system was built and why it decided something. 'Black box, trust us' fails this."},
+{c:"ms",t:"Responsible AI",q:"'A human is answerable for what the AI system does.' Which principle?",o:["Accountability","Transparency","Inclusiveness","Reliability & Safety"],a:0,x:"Accountability = people, not 'the algorithm', stay responsible for AI decisions. You can't blame the computer."},
+{c:"ms",t:"Responsible AI",q:"Why is privacy & security listed as its own principle even though AI 'just uses data'?",o:["Because AI systems collect and learn from personal data that must be protected","Because AI needs a strong password","Because AI can only work offline","Because data makes files bigger"],a:0,x:"AI is made of data — often YOUR data. Protecting it from misuse and leaks is a core responsible-AI duty."},
+// ---------- GOOGLE ----------
+{c:"goog",t:"GenAI basics",q:"What makes generative AI different from traditional machine learning?",o:["It creates new content (text, images, code) instead of only classifying or predicting","It only works on Google computers","It doesn't need any data","It is always correct"],a:0,x:"Traditional ML sorts and predicts (spam or not spam). GenAI generates something new — that's the whole name."},
+{c:"goog",t:"GenAI basics",q:"A 'foundation model' is best described as…",o:["One model trained on broad data that can adapt to many different tasks","The first model ever built","A model that only does one fixed job","The physical server an AI runs on"],a:0,x:"Foundation models are trained on huge, broad data and then adapted to many tasks — writing, coding, summarising — instead of being built fresh for each job."},
+{c:"goog",t:"GenAI basics",q:"The text you type into a GenAI tool to steer it is called the…",o:["Prompt","Dataset","Gradient","Gateway"],a:0,x:"Prompt = your input. Better prompt → better output. Everything else (dataset, gradient) is behind-the-scenes machinery."},
+{c:"goog",t:"LLMs",q:"An LLM creates text by…",o:["Predicting the next most likely word (token), one at a time","Searching a database for copied sentences","Rolling dice with no pattern","Following a fixed list of grammar rules"],a:0,x:"LLMs are next-token prediction machines. They don't look up answers — they predict what comes next based on patterns from training."},
+{c:"goog",t:"LLMs",q:"The two L's in 'Large Language Model' refer to…",o:["The huge amount of text data and parameters involved","Loud and Lightning-fast output","Two letters in the developer's name","The number of users"],a:0,x:"Large = trained on enormous text datasets with billions of parameters. That's why it's 'large'."},
+{c:"goog",t:"LLMs",q:"Showing the model 2–3 examples of the answer format you want, inside your prompt, so it copies the style — this technique is…",o:["Prompt tuning (few-shot prompting)","Overfitting","Reinforcement learning","Data cleaning"],a:0,x:"Giving examples in the prompt is prompt tuning — steering the model WITHOUT retraining it. Real retraining is far more expensive."},
+{c:"goog",t:"LLMs",q:"When an AI gives a confident but completely made-up answer, that's called…",o:["Hallucination","Encryption","Caching","Bias"],a:0,x:"Hallucination = fluent, confident, wrong — invented facts, names, citations. The #1 thing every one of the five courses warns about."},
+{c:"goog",t:"LLMs",q:"The best defence against hallucinations is…",o:["Verify important claims against real sources before using them","Use a bigger font on screen","Ask the question louder","Never use AI again"],a:0,x:"AI output is a draft, not truth. Verify facts, ask for sources, and check them. 'Trust, then verify' is the habit all five courses teach."},
+{c:"goog",t:"GenAI basics",q:"Which architecture (from a famous 2017 Google paper) powers modern LLMs?",o:["The Transformer","The Spreadsheet","The Router","The Pixel Grid"],a:0,x:"The Transformer architecture made it possible for models to 'pay attention' to whole passages at once — the engine behind GPT, Gemini, Claude and friends."},
+{c:"goog",t:"GenAI basics",q:"An AI tool takes your text and produces an image starting from random noise, refining it step by step. This is a…",o:["Diffusion model","Search engine","Compiler","Spam filter"],a:0,x:"Diffusion models generate images by cleaning up noise step by step until a picture appears — the tech behind many image generators."},
+{c:"goog",t:"GenAI basics",q:"A model that handles text AND images AND audio together is called…",o:["Multimodal","Multitasking","Multiplexed","Multiplayer"],a:0,x:"Multimodal = multiple modes of input/output (text, image, audio, video). Modalities are the senses the model can use."},
+{c:"goog",t:"Responsible AI",q:"Why can biased training data produce unfair AI outputs?",o:["The model learns the patterns (including stereotypes) present in its data","Because AI secretly has opinions","Because computers run too fast to check","Bias in data has no effect"],a:0,x:"The model mirrors its training data. If the data contains stereotypes or lopsided examples, the output repeats them. Garbage in, biased out."},
+{c:"goog",t:"LLMs",q:"Training a model from scratch vs. prompt tuning — the honest trade-off is…",o:["Training from scratch is expensive and slow; prompt tuning is cheap and instant but weaker","Prompt tuning costs more than training from scratch","They are exactly the same","Training from scratch is free"],a:0,x:"From scratch = millions of dollars, weeks. Prompt tuning = type examples and go. Most people should prompt-tune first, train only when truly needed."},
+{c:"goog",t:"GenAI basics",q:"Which of these is a real generative AI application?",o:["All of these: writing essays, generating images, writing code","Only writing essays","Only writing code","None of them"],a:0,x:"GenAI writes, draws, codes, composes and more — content generation across many media is exactly its category."},
+// ---------- OPENAI ----------
+{c:"openai",t:"Prompting",q:"The best prompt for a class project includes…",o:["Goal + background context + desired format + examples, then refine","One word, and hope","Your whole diary for privacy testing","A request in as many words as possible"],a:0,x:"Great prompts state the goal, give context, specify format (table? 5 bullets? class-10 level?) and refine from the first answer. Short-and-hopeless usually gets generic mush."},
+{c:"openai",t:"Review habits",q:"The core habit OpenAI Academy teaches after receiving an answer is…",o:["Review it: check facts, tone and logic before using it","Copy-paste it straight into your assignment","Ask the same question 10 times and take the majority","Trust it, since a company built it"],a:0,x:"Draft → Review → Refine. AI output is a first draft, and YOU are the editor who signs off on it."},
+{c:"openai",t:"Limits",q:"You ask ChatGPT about news from yesterday. What's the honest situation?",o:["Its training data has a cut-off date, so it may not know — it needs a live-search feature to be sure","It always knows the latest news","It can never answer any question again after cut-off","It reads your mind for current events"],a:0,x:"Knowledge cut-off: models know what they were trained on, not automatically what happened this morning. Unless a tool does live search, verify recent facts elsewhere."},
+{c:"openai",t:"Limits",q:"Which task is ChatGPT-type AI WORST at (without tools)?",o:["Precise arithmetic like multiplying two 6-digit numbers","Summarising a paragraph","Rewriting a sentence politely","Explaining a simple science idea"],a:0,x:"LLMs predict words, not do arithmetic — long exact calculations are their weak spot. For that, they should write and run code instead of 'guessing'."},
+{c:"openai",t:"Privacy",q:"Before pasting information into an AI tool, you should NOT include…",o:["Your friend's home address and your Aadhaar-like ID numbers","The topic of your essay","A word problem from a textbook","A public historical fact"],a:0,x:"Treat AI chats like emails to a stranger: never paste personal, confidential or ID data. Public topics and homework questions are fine."},
+{c:"openai",t:"Prompting",q:"Your first answer is close but too formal. The best move is to…",o:["Refine: 'make it sound like a friendly class 10 student, keep the same facts'","Start a brand-new chat every time","Give up on AI forever","Ask the same exact prompt again"],a:0,x:"Conversations are the feature. Iterate — adjust tone, length, format — while keeping facts stable. That's cheaper than starting over."},
+{c:"openai",t:"Review habits",q:"For medical or legal advice, AI should be used to…",o:["Understand background — but decisions must be checked with a qualified professional","Fully replace doctors and lawyers","Replace your common sense for all choices","Nothing ever"],a:0,x:"High-stakes decisions need human experts. AI is great background reading; it is not a licence to diagnose or sign contracts."},
+{c:"openai",t:"Use cases",q:"A student facing a blank page before an essay. The best use of ChatGPT is…",o:["Brainstorm an outline and an opening line, then write it yourself","Ask it to write the whole essay and submit it","Ask it to read the teacher's mind for the rubric","Type the essay prompt and close the laptop"],a:0,x:"Use AI to beat the blank page, not to skip the thinking. Outline yes, submitting its writing as yours — academic dishonesty."},
+{c:"openai",t:"Limits",q:"Why can AI answers sound confident even when wrong?",o:["It always predicts fluent next words — confidence is style, not accuracy","Because it double-checks like a human","It never sounds wrong","Because it feels proud"],a:0,x:"Fluency ≠ correctness. The model writes confidently by design; accuracy depends on whether it actually knows the thing. That's why discernment is a whole skill."},
+{c:"openai",t:"Use cases",q:"You need 50 MCQs to revise for a test. AI is genuinely great for this because…",o:["Generating practice questions in any topic/format is fast and low-risk (once you check answers)","AI never makes mistakes in questions","It replaces your textbook fully","It knows exactly what your teacher will ask"],a:0,x:"Practice-question generation is a sweet spot: quick, useful, and errors get caught when you mark them against your book. Still verify the answer key."},
+{c:"openai",t:"Privacy",q:"Does typing a secret into a chat make it private?",o:["No — assume anything typed could be seen or used, per the platform's policy","Yes, chats are legally private like a diary","Yes, if you delete the chat within 1 minute","Only if you type in ALL CAPS"],a:0,x:"Delete-a-chat helps, but the safe mental model is: everything you type could be retained or seen. Check the platform's data policy for what actually applies."},
+{c:"openai",t:"Review habits",q:"AI-generated 'references' or citations for a school project are risky because…",o:["Models can hallucinate sources that don't exist — each one must be looked up","They're always fake","They are always right","References don't matter in school"],a:0,x:"Made-up citations are the most damaging hallucination for students. Verify every source actually exists before it goes in your file."},
+// ---------- ANTHROPIC FLUENCY ----------
+{c:"anth",t:"4D framework",q:"The 4Ds of AI Fluency are…",o:["Delegation, Description, Discernment, Diligence","Data, Depth, Drive, Delivery","Design, Develop, Deploy, Debug","Draft, Debug, Disclose, Delete"],a:0,x:"Delegation (what to hand over), Description (how to ask), Discernment (judging output), Diligence (using it responsibly). The whole Anthropic course is these four."},
+{c:"anth",t:"4D framework",q:"'Deciding which tasks to give the AI and which to keep for yourself' is…",o:["Delegation","Description","Discernment","Diligence"],a:0,x:"Delegation is the judgment call: hand off drafts, summaries, brainstorming; keep tasks needing your judgment, relationships and accountability."},
+{c:"anth",t:"4D framework",q:"'Write me a study plan for my science exam, I have 1 hour a day, I find circuits hard' — this is good…",o:["Description","Discernment","Delegation","Diligence"],a:0,x:"Description = communicating intent, context and constraints clearly. That prompt gives goal + constraints + personal context — textbook Description."},
+{c:"anth",t:"4D framework",q:"You read the AI's answer and ask: is this accurate, unbiased, and good enough? That's…",o:["Discernment","Description","Delegation","Diligence"],a:0,x:"Discernment = the critical-evaluation muscle. Fluent AI users are strict editors, not believers."},
+{c:"anth",t:"4D framework",q:"Checking privacy rules, being honest about AI use, and owning the final output fall under…",o:["Diligence","Delegation","Description","Discernment"],a:0,x:"Diligence = the responsibility layer: privacy, honesty, disclosure, and taking ownership of anything you ship."},
+{c:"anth",t:"4D framework",q:"Anthropic's tagline for the course: you don't just learn to chat with AI, you learn to…",o:["Work with it","Sell it","Code it from scratch","Fear it"],a:0,x:"Chat is a toy; working-with is a skill — workflows, judgment, and responsibility around real outcomes."},
+{c:"anth",t:"LLM limits",q:"The 'context window' of a model is…",o:["Its working memory — how much text it can consider at once","The time it takes to answer","The website where it lives","How many users can log in"],a:0,x:"Context window = the model's desk size. Too much material and things fall off the desk; older details get 'forgotten' beyond the window."},
+{c:"anth",t:"4D framework",q:"Which task should NOT be fully delegated to AI?",o:["Deciding whether to confront a friend you suspect of lying about you","Drafting birthday party ideas","Making a table of photosynthesis steps","Turning notes into flashcards"],a:0,x:"Relationships, moral judgment and accountability stay human. Summaries, tables and brainstorm lists are perfect delegations. Knowing which is which = fluency."},
+{c:"anth",t:"LLM limits",q:"A model says 'I'm 99% sure this fact…'. The fluent response is…",o:["Same as 50% sure — verify it, confidence is just words","Trust it fully because 99% sounds scientific","Panic","Ask again until it says 100%"],a:0,x:"Stated confidence is generated text, not a measurement. High-certainty phrasing is not evidence."},
+{c:"anth",t:"4D framework",q:"You gave Claude a role ('act as a friendly biology tutor'), an example answer, and a word limit. Which D did you maximise?",o:["Description","Diligence","Discernment","Delegation"],a:0,x:"Roles, examples, constraints — all Description craft. The clearer the input, the less discernment-patching you need later."},
+{c:"anth",t:"Diligence",q:"Using AI on a group project, the diligent move is…",o:["Tell your group and teacher what AI use is allowed, and note what AI did","Silently let AI write your half","Blame AI if it goes wrong","Let only AI attend the presentation"],a:0,x:"Diligence includes transparency: know the rules, disclose AI's role, and keep humans (you) accountable for the outcome."},
+{c:"anth",t:"LLM limits",q:"Why does the course say models can be 'steerable but not scripted'?",o:["Clear instructions strongly shape output, but each generation varies — it's not a fixed program","Models refuse all instructions","Models are exactly like Excel formulas","AI can't be given instructions at all"],a:0,x:"You can aim the model (steer), but outputs aren't deterministic like a script — expect variation, then apply discernment."},
+{c:"anth",t:"4D framework",q:"The right sequence for real-world AI work is…",o:["Delegate a slice → Describe well → Discern the output → Diligently ship it with checks","Describe → Ignore → Ship → Delegate","Discern → Discard → Delegate → Describe","Ship → Delegate → Hope → Describe"],a:0,x:"The 4Ds are also a workflow: choose the task, communicate it, evaluate the result, own the outcome. Loop as needed."},
+{c:"anth",t:"4D framework",q:"A classmate says 'AI did my homework' is exactly like 'a calculator did my maths'. Why is the comparison imperfect?",o:["AI can generate the thinking itself, while a calculator only speeds up arithmetic you still do","Calculators are smarter than AI","AI isn't allowed in schools","It's a perfect comparison"],a:0,x:"A calculator speeds up YOUR arithmetic; AI can replace the thinking step — that's exactly why the courses teach delegation judgment instead of banning tools."},
+// ---------- ANTHROPIC STUDENTS ----------
+{c:"stu",t:"Study skills",q:"The BEST study use of AI before an exam is…",o:["Ask it to quiz you, explain doubts step by step, and make revision cards","Read its summary instead of ever opening the book","Ask it to sit the exam for you","Chat about cricket for 3 hours"],a:0,x:"Active recall (quizzing), targeted explanations, and flashcards make AI a study multiplier. It replaces the book or the brain — it doesn't work."},
+{c:"stu",t:"Honesty",q:"Your school bans AI-written submissions. AI found a great source for your project. The honest move is…",o:["Use the source yourself, write in your own words, credit the source","Submit the AI text and hope nobody checks","Delete the source so no one notices","Scrap the whole project"],a:0,x:"Rules are the rules. AI as a research assistant you verify and cite is very different from submitting its writing as yours."},
+{c:"stu",t:"Research",q:"AI suggests three books for your history project. Before citing them you must…",o:["Check each book actually exists (library/search) and covers the claim","Cite them — AI doesn't make up books","Only cite ones with fancy names","Google the AI's opinion"],a:0,x:"Invented citations are a classic hallucination. Every source you cite has to pass a real-world existence check first."},
+{c:"stu",t:"Study skills",q:"The 'think first' rule means…",o:["Attempt the question yourself for a few minutes BEFORE asking AI","Always think in silence","Think for a full day before any help","Never think before asking AI"],a:0,x:"Struggling first is what builds memory and understanding. AI after your attempt = tutor. AI before = offloading, and nothing sticks."},
+{c:"stu",t:"Study skills",q:"AI solved a maths problem but you can't follow step 3. You should…",o:["Ask AI to explain step 3 differently until YOU can reproduce it","Skip it, steps don't matter","Copy it — the answer is what counts","Change subjects"],a:0,x:"Understanding is the point of homework. Use AI to explain until you can solve it unaided — then you've actually learned it."},
+{c:"stu",t:"Honesty",q:"Which situation is generally acceptable AI use for a student?",o:["Brainstorming essay topics with your teacher's permission","Submitting an AI-written letter of apology to a friend","Having AI message your teacher to negotiate marks","Using AI to write your diary about your feelings"],a:0,x:"Brainstorming within the rules = fine. Outsourcing apologies, negotiations and self-expression to a bot loses the point of them (and the teacher will notice)."},
+{c:"stu",t:"Research",q:"A reliable research workflow with AI is…",o:["AI for starting points and structure → real sources for facts → your own writing","AI for everything, start to finish","Real sources first, never touch AI, never learn AI","Ask AI, believe AI, submit AI"],a:0,x:"AI = map of the territory; sources = the territory. Map first, verify in the territory, write it yourself."},
+{c:"stu",t:"Study skills",q:"The dependency risk with AI study tools is…",o:["Skipping your own thinking until concentrating and solving feel harder","Getting too organised","Learning too fast","Running out of assignment topics"],a:0,x:"Like GPS for your brain: always-on navigation weakens your internal map. Keep doing the hard thinking yourself; AI sharpens the edges."},
+{c:"stu",t:"Honesty",q:"AI writes your paragraph using your exact instructions. Who's responsible for errors and plagiarism in it?",o:["You are — you commissioned and submitted it","The AI company","Your teacher, for assigning it","Nobody, AI made mistakes"],a:0,x:"You're the accountable human. Commissioning work doesn't transfer responsibility — that's Diligence in the 4D framework."},
+{c:"stu",t:"Study skills",q:"Turning your own class notes into revision material with AI, the smartest prompt is…",o:["'From these notes, make 10 flashcards + 5 tricky MCQs with answers, class-10 level'","'Make something'","'Do school'","'Everything important.txt'"],a:0,x:"Specific request + your material + format + level = a genuinely useful study tool in one shot. Vague prompts return mush."}
+];
+const CERTS={
+ ms:{name:"Microsoft Learn",full:"Introduction to AI Concepts",color:"#4cc9f0",time:"~40 min",url:"https://learn.microsoft.com/en-us/training/ai/"},
+ goog:{name:"Google Skills",full:"Introduction to Generative AI",color:"#5eead4",time:"~45 min",url:"https://www.skills.google/course_templates/536"},
+ openai:{name:"OpenAI Academy",full:"AI Foundations",color:"#a5b4fc",time:"~70 min",url:"https://academy.openai.com/"},
+ anth:{name:"Anthropic",full:"AI Fluency: Framework & Foundations",color:"#e8b96d",time:"~4 hrs",url:"https://academy.claude.com/courses/ai-fluency-framework-foundations"},
+ stu:{name:"Anthropic",full:"AI Fluency for Students",color:"#fda4af",time:"self-paced",url:"https://anthropic.skilljar.com/ai-fluency-for-students"}
+};
+const $=s=>document.querySelector(s);
+let state=null;
+function build(){
+ const hub=$("#hub");
+ Object.entries(CERTS).forEach(([k,v])=>{
+  const n=BANK.filter(q=>q.c===k).length;
+  const best=localStorage.getItem("best-"+k);
+  const b=document.createElement("button");b.className="mode";
+  b.innerHTML=`<span class="n" style="color:${v.color}">${v.name} · ${v.time}</span><h3>${v.full}</h3><p>${n} questions · explanations included</p><span class="best">${best?("Best: "+best+"%"):"Not attempted yet"}</span>`;
+  b.onclick=()=>start(k,v.name,[...BANK.filter(q=>q.c===k).keys()].map(i=>BANK[i]));
+  hub.appendChild(b);
+ });
+ const mock=document.createElement("button");mock.className="mode";
+ mock.style.gridColumn="1 / -1";
+ mock.innerHTML=`<span class="n" style="color:var(--gold)">Final challenge</span><h3>⏱ Grand Mock Exam — 25 questions, 25 minutes</h3><p>Mixed pool from all five certifications, no feedback until the end, graded with per-topic breakdown — just like the real assessments. 80%+ = you'll pass everything.</p><span class="best">${localStorage.getItem("best-mock")?("Best: "+localStorage.getItem("best-mock")+"%"):"Not attempted yet"}</span>`;
+ mock.onclick=grandMock;
+ hub.appendChild(mock);
+}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[i]]=[a[j],a[j]]}return a}
+function grandMock(){
+ const pool=shuffle([...BANK]).slice(0,25);
+ start("mock","Grand Mock",pool,true);
+}
+function start(key,label,questions,timed){
+ state={key,label,qs:timed?questions:shuffle([...questions]).map(q=>{const idx=[...q.o.keys()];shuffle(idx);return{...q,o:idx.map(i=>q.o[i]),a:q.o.indexOf(q.o[q.a])>=0?idx.indexOf(q.a):0,x:q.x}}),i:0,score:0,answered:false,answers:[],timed,t0:Date.now(),secs:timed?25*60:0};
+ // rebuild shuffled answer index correctly:
+ if(!timed){state.qs=shuffle([...questions]).map(q=>{const opts=[...q.o];shuffle(opts);return{...q,o:opts,a:opts.indexOf(q.o[q.a]),x:q.x}});}
+ $("#hub").style.display="none";$("#exam").style.display="block";
+ if(state.timed)tick();
+ render();window.scrollTo(0,0);
+}
+let timerInt=null;
+function tick(){clearInterval(timerInt);timerInt=setInterval(()=>{if(!state||!state.timed){clearInterval(timerInt);return}state.secs--;const m=Math.floor(state.secs/60),s=state.secs%60;$("#timer").textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`;if(state.secs<=0){clearInterval(timerInt);finish();}},1000);}
+function render(){
+ const{qs,i,answered}=state;const q=qs[i];
+ $("#qcount").textContent=`${state.label} · Question ${i+1} of ${qs.length}`;
+ if(!state.timed)$("#timer").textContent="";
+ $("#qtopic").textContent=q.t.toUpperCase();
+ $("#qtext").textContent=q.q;
+ $("#prog").style.width=((i)/qs.length*100)+"%";
+ const box=$("#opts");box.innerHTML="";
+ q.o.forEach((o,j)=>{
+  const b=document.createElement("button");b.className="opt";b.textContent=o;
+  b.onclick=()=>{if(state.timed&&!answered){pick(j,b);pickDone(j);}else if(!state.timed&&!answered)pick(j,b),pickDone(j);else if(answered){}};
+  box.appendChild(b);
+ });
+ if(answered){[...box.children].forEach((b,j)=>{if(j===q.a)b.classList.add("correct");else if(state.answers[i]===j)b.classList.add("wrong")});
+  $("#expl").classList.add("show");$("#expl").innerHTML="<b style='color:var(--gold)'>Why: </b>"+q.x;
+  $("#nextBtn").textContent=(i+1===qs.length)?"See results →":"Next question →";
+ }else{$("#expl").classList.remove("show");$("#nextBtn").textContent=state.timed?"Next question →":"Check answer";
+  if(state.timed){const saved=state.answers[i];[...box.children].forEach((b,j)=>{if(j===saved)b.classList.add("sel")});}
+ }
+}
+function pick(j){const q=state.qs[state.i];state.answers[state.i]=j;if(!state.timed&&j===q.a)state.score++;}
+function pickDone(j){const q=state.qs[state.i];if(state.timed){render();return;}state.answered=true;render();}
+$("#nextBtn").onclick=()=>{
+ if(!state)return;
+ if(state.timed&&state.answers[state.i]===undefined){state.answers[state.i]=-1;}
+ if(!state.timed&&!state.answered){ // "Check answer" pressed with no selection?
+  if(state.answers[state.i]===undefined)return;
+  state.answered=true;if(state.answers[state.i]===state.qs[state.i].a)state.score++;render();return;
+ }
+ if(state.answered||state.timed){
+  if(state.i+1>=state.qs.length)return finish();
+  state.i++;state.answered=false;render();
+ }
+};
+$("#backBtn").onclick=()=>{clearInterval(timerInt);state=null;$("#exam").style.display="none";$("#hub").style.display="grid";$("#hub").innerHTML="";build();window.scrollTo(0,0);};
+function finish(){
+ clearInterval(timerInt);
+ const total=state.qs.length;const score=state.timed?state.answers.reduce((n,a,i)=>n+(a===state.qs[i].a?1:0),0):state.score;
+ const pct=Math.round(score/total*100);
+ const bestKey="best-"+state.key;const prev=parseInt(localStorage.getItem(bestKey)||"0");
+ if(pct>prev)localStorage.setItem(bestKey,pct);
+ // topic breakdown
+ const topics={};
+ state.qs.forEach((q,i)=>{topics[q.t]=topics[q.t]||{n:0,c:0};topics[q.t].n++;if(state.timed?state.answers[i]===q.a:(state.answers[i]===q.a))topics[q.t].c++;});
+ const wrong=state.qs.map((q,i)=>({q,i})).filter(({q,i})=>state.timed?state.answers[i]!==q.a:state.answers[i]!==q.a);
+ const el=$("#exam");
+ const verdict=pct>=80?["You're exam-ready ✅","Take the real one today."]:pct>=60?["Almost there 🔥","Re-read the guide sections you missed, then retake."]:["Time to study 📖","Open the study guide, then come back — your misses are listed below."];
+ el.innerHTML=`<div id="results"><div class="big">${pct}%</div><div class="verdict">${verdict[0]}</div><p style="color:var(--tx2)">${score} of ${total} correct · ${verdict[1]}</p>
+ <div class="bars">${Object.entries(topics).map(([t,v])=>`<div class="bar-row"><div class="lab"><span>${t}</span><span>${v.c}/${v.n}</span></div><div class="bar"><i style="width:${v.c/v.n*100}%"></i></div></div>`).join("")}</div>
+ <div class="review"><h3>Review your misses (${wrong.length})</h3>${wrong.slice(0,30).map(({q,i})=>`<div class="rv"><b>${q.q}</b><br><span class="mine">You: ${state.answers[i]>=0?q.o[state.answers[i]]:"skipped"}</span><br><span class="ans">Correct: ${q.o[q.a]}</span><br><span style="color:var(--tx2)">${q.x}</span></div>`).join("")||"Nothing. Flawless."}</div>
+ <div class="nav" style="justify-content:center;margin-top:28px"><button class="btn" onclick="location.reload()">Back to hub</button><a class="btn ghost" style="text-decoration:none;display:inline-block" href="guide.html">Study guide →</a></div></div>`;
+ window.scrollTo(0,0);
+}
+build();
+</script>
+</body>
+</html>

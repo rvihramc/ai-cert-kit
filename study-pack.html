@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 4-Asset Study Pack · Pass All Five on the First Try</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#0a0c10;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--tx:#e8eaf0;--tx2:#9aa3b5;--tx3:#6b7488;--gold:#e8b96d;--teal:#5eead4;--rose:#fda4af;--violet:#a5b4fc;--cyan:#7dd3fc;--green:#86efac}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg0);color:var(--tx);font:16px/1.7 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55% 40% at 88% -5%,rgba(232,185,109,.09),transparent),radial-gradient(50% 40% at 5% 105%,rgba(94,234,212,.08),transparent)}
+.wrap{max-width:880px;margin:0 auto;padding:48px 24px 90px}
+.home{display:inline-block;margin-bottom:26px;font:600 11.5px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--tx3);text-decoration:none}
+.home:hover{color:var(--gold)}
+.kicker{display:inline-block;font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);border:1px solid rgba(94,234,212,.3);border-radius:99px;padding:5px 14px;margin-bottom:16px}
+h1{font:600 40px/1.12 Fraunces;letter-spacing:-.01em;margin-bottom:12px}
+h1 em{font-style:italic;background:linear-gradient(92deg,var(--gold),#f4d8a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lede{color:var(--tx2);font-size:16.5px;max-width:640px}
+h2{font:600 27px Fraunces;margin:64px 0 6px;display:flex;align-items:baseline;gap:12px}
+h2 .no{font:600 15px 'JetBrains Mono';color:var(--gold)}
+h2+p.dek{color:var(--tx2);font-size:14.5px;margin-bottom:22px}
+h3{font:600 19px Fraunces;margin:30px 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 28px;margin:16px 0}
+pre.tree{font:13.5px/1.85 'JetBrains Mono';color:#c9d2e0;overflow-x:auto;white-space:pre;tab-size:2}
+pre.tree b{color:var(--gold);font-weight:600}
+pre.tree i{color:var(--teal);font-style:normal}
+pre.tree s{text-decoration:none;color:var(--tx3)}
+/* posters */
+.poster{background:#faf7f0;color:#26221b;border-radius:16px;padding:30px 32px;margin:20px 0;border:1px solid #e4ddd0}
+.poster .k{font:700 10.5px Inter;letter-spacing:.18em;text-transform:uppercase;color:#b9822b;margin-bottom:6px}
+.poster h4{font:700 27px/1.15 Fraunces;margin-bottom:4px;color:#1d1a15}
+.poster .one{font-size:13.5px;color:#6b6355;margin-bottom:16px}
+.poster h5{font:700 14.5px Inter;letter-spacing:.04em;margin:18px 0 6px;color:#1d1a15;border-bottom:2px solid #b9822b;display:inline-block;padding-bottom:2px}
+.poster ul{list-style:none;font-size:13.8px;line-height:1.75;padding-left:2px}
+.poster ul li{padding-left:18px;position:relative;margin:3px 0}
+.poster ul li::before{content:"▸";position:absolute;left:0;color:#b9822b}
+.poster b{color:#1d1a15}
+.icon{display:inline-block;font:600 11px 'JetBrains Mono';color:#8a5a10;background:#f3e8d2;border:1px dashed #d9c69a;border-radius:6px;padding:1px 7px;margin:2px 4px 2px 0;font-style:normal}
+.mn{background:#1d1a15;color:#f0cf96;border-radius:10px;padding:10px 16px;font:600 13.5px Inter;margin:14px 0 2px}
+.mn span{color:#8a8375;font-weight:400}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}}
+/* video scripts */
+.script{margin:22px 0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.script .head{background:rgba(232,185,109,.08);border-bottom:1px solid var(--line);padding:14px 20px}
+.script .head b{font:600 16.5px Fraunces}
+.script .head span{display:block;font-size:12px;color:var(--tx3);margin-top:2px}
+table.sv{width:100%;border-collapse:collapse;font-size:13.6px}
+table.sv th{font:600 10.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);text-align:left;padding:10px 18px;border-bottom:1px solid var(--line)}
+table.sv td{vertical-align:top;padding:11px 18px;border-bottom:1px solid rgba(255,255,255,.05);line-height:1.6}
+table.sv td:first-child{width:44%;color:var(--cyan);background:rgba(125,211,252,.03)}
+table.sv td:first-child b{color:var(--cyan);font-weight:600}
+table.sv tr:last-child td{border-bottom:none}
+.vo::before{content:"“";color:var(--gold)}.vo::after{content:"”";color:var(--gold)}
+/* quiz */
+.q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:14px 0}
+.q .qn{font:600 11px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--rose)}
+.q p.sc{font-size:14.6px;margin:6px 0 12px;color:#d7dbe4}
+.q ol{list-style:none}
+.q ol li{font-size:13.8px;color:var(--tx2);padding:7px 12px;border:1px solid rgba(255,255,255,.06);border-radius:9px;margin:6px 0;background:rgba(255,255,255,.015)}
+.q ol li b{font:600 12px 'JetBrains Mono';color:var(--tx3);margin-right:8px}
+details.key{background:rgba(134,239,172,.045);border:1px solid rgba(134,239,172,.25);border-radius:16px;padding:16px 22px;margin:14px 0}
+details.key summary{cursor:pointer;font:600 14px Inter;color:var(--green)}
+details.key .a{font-size:13.8px;color:#c9d2e0;margin:12px 0 4px;padding:12px 16px;background:rgba(255,255,255,.03);border-left:3px solid var(--green);border-radius:0 10px 10px 0}
+details.key .a i{font-style:normal;color:var(--rose);display:block;margin-top:6px;font-size:13px}
+details.key .a i em{color:var(--tx3);font-style:normal}
+.foot{margin-top:70px;font-size:12px;color:var(--tx3);border-top:1px solid var(--line);padding-top:16px}
+@media print{body{background:#fff;color:#111}.card,.q{border:none}.script,.q,details.key{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a class="home" href="index.html">← Kit home</a>
+<span class="kicker">Instructional-design pack · 4 assets · grade-10 language</span>
+<h1>Pass all five, <em>first attempt</em></h1>
+<p class="lede">Everything the five courses actually test, reshaped the way you asked for it: a text mind map, three Canva-ready poster layouts, three two-column video scripts, and a 10-question scenario mock with a full answer key. Read order doesn't matter — but the quiz is best <b>after</b> assets 1–3.</p>
+
+<!-- ══════════════ 1. MIND MAP ══════════════ -->
+<h2><span class="no">01</span>Text-Based Mind Map</h2>
+<p class="dek">The whole exam world in one tree. Indentation = "is part of". <s>Grey</s> = exam-relevant detail that trips people up.</p>
+<div class="card"><pre class="tree"><b>AI FLUENCY — working WITH AI, not just chatting</b>
+│
+├─ <b>1 · WHAT AI IS</b>  <s>(Microsoft's 40-min intro lives here)</s>
+│   ├─ Artificial Intelligence — any software that acts "smart"
+│   │   └─ Machine Learning — software that <i>learns patterns from data</i> instead of being programmed
+│   │       └─ Deep Learning — ML with <i>many-layer neural networks</i> ("deep" = layers, not intelligence)
+│   ├─ Learning flavours
+│   │   ├─ Supervised — labelled examples  <s>("spam / not spam" flashcards)</s>
+│   │   ├─ Unsupervised — finds groups on its own  <s>(customer segments)</s>
+│   │   └─ Reinforcement — trial, error, reward  <s>(game AI)</s>
+│   └─ Generative AI — a <i>slice</i> of ML that makes new things (text, images, code)
+│
+├─ <b>2 · HOW GENERATIVE AI THINKS</b>  <s>(Google's path 118 core)</s>
+│   ├─ Large Language Model (LLM) — trained on huge text, predicts <i>the next word</i>
+│   │   ├─ Tokens — words chopped into pieces; you're charged/counted in tokens
+│   │   └─ Prompt → Completion  <s>(your question = prompt; its answer = completion)</s>
+│   ├─ It's a <i>pattern machine</i>, not a fact database  <s>(knows what follows "Paris is the…", never "looked it up")</s>
+│   ├─ Hallucination — confident nonsense; wrong answers delivered <i>smoothly</i>
+│   └─ Temperature — creativity dial: low = careful, high = wild
+│
+├─ <b>3 · TALKING TO IT WELL</b>  <s>(prompting = the actual skill)</s>
+│   ├─ <i>G-C-F-E</i> recipe — Goal · Context · Format · Examples
+│   ├─ Ask a role ("act as a friendly tutor") + show an example of done work
+│   ├─ Step-by-step ("think it through first") for maths/logic
+│   └─ Iterate — first answer is a draft, not a verdict
+│
+├─ <b>4 · WORKING WITH IT — the 4 D's</b>  <s>(Anthropic's framework, exam favourite)</s>
+│   ├─ <i>Delegation</i>   — decide WHO does what: AI drafts, <b>you decide</b>
+│   ├─ <i>Description</i>  — brief it like a smart intern: outcome, audience, rules
+│   ├─ <i>Discernment</i>  — judge the output: check facts, spot hallucinations
+│   └─ <i>Diligence</i>    — use it responsibly: privacy, permissions, credit
+│
+├─ <b>5 · DOING IT SAFELY</b>  <s>(responsible-AI questions = easy marks)</s>
+│   ├─ Safety &amp; Security · Accountability · Transparency &amp; Explainability
+│   ├─ Fairness <i>(bias in data → bias in output — résumé example)</i>
+│   ├─ Privacy — never paste secrets, IDs, or other people's data
+│   └─ Human oversight — a human stays the driver, AI the GPS
+│
+└─ <b>6 · STUDENT EDITION</b>  <s>(Anthropic "for Students")</s>
+    ├─ AI for <i>learning</i>: explain, quiz me, brainstorm — <b>yes</b>
+    ├─ AI for <i>submitting</i>: hand in its writing as yours — <b>no</b>
+    ├─ Know your school's rule + be honest about usage
+    └─ Golden loop: Ask → Verify → Understand → <b>Then</b> submit
+</pre></div>
+
+<!-- ══════════════ 2. POSTERS ══════════════ -->
+<h2><span class="no">02</span>Poster Layouts — Canva-Ready Cheat Sheets</h2>
+<p class="dek">Three one-pagers, already written as text + layout blocks. Each box below maps to one Canva frame: heading → bullets → mnemonic strip. The dashed tags tell you which icon/diagram to drop in.</p>
+
+<div class="poster">
+  <div class="k">Poster 1 of 3 · A4 portrait · dark text on cream</div>
+  <h4>The AI Family Tree</h4>
+  <div class="one">Layout: big concentric-circle diagram top half, four bullet cards bottom half, mnemonic strip at footer.</div>
+  <span class="icon">[VISUAL: 3 nesting circles — AI (outer) ⊃ ML (middle) ⊃ DL (inner), like a pizza-box pizza-slice matryoshka]</span>
+  <h5>Remember it in 10 seconds</h5>
+  <ul>
+    <li><b>AI</b> = the whole umbrella. Any "smart" software — even a chess rulebook.</li>
+    <li><b>ML</b> = a slice: software that <b>learns from data</b> instead of being coded rule-by-rule.</li>
+    <li><b>DL</b> = a thinner slice inside ML: <b>deep</b> neural networks (deep = many layers, not smart-er).</li>
+    <li><b>GenAI</b> = another slice that <b>creates</b> text / images / code.</li>
+  </ul>
+  <h5>How ML learns — 3 flavours</h5>
+  <ul>
+    <li><b>Supervised</b> = teacher with answer cards ("spam? not spam?").</li>
+    <li><b>Unsupervised</b> = no teacher; it sorts the candy jar into piles itself.</li>
+    <li><b>Reinforcement</b> = video-game style: try, crash, get points, repeat.</li>
+  </ul>
+  <h5>The exam trap</h5>
+  <ul>
+    <li>Every DL is ML; not every ML is DL. Every GenAI is ML-ish AI — <b>the circles never flip</b>.</li>
+    <li>"The model was trained on labelled emails" → answer: <b>supervised learning</b>.</li>
+  </ul>
+  <span class="icon">[VISUAL: bottom strip — three small icons: flashcards / candy jar / game controller]</span>
+  <div class="mn">🍕 MNEMONIC: "AI feeds the whole pizza — ML is a slice, DL the anchovy on one slice." <span>biggest → smallest order</span></div>
+</div>
+
+<div class="poster">
+  <div class="k">Poster 2 of 3 · most-tested concepts live here</div>
+  <h4>Next-Word Robots &amp; The Perfect Prompt</h4>
+  <div class="one">Layout: phone/chat mock-up left column showing prompt anatomy colour-coded by GCFE; a ladder graphic for the 4 D's right column.</div>
+  <span class="icon">[VISUAL: giant phone screenshot with a prompt highlighted in 4 colours: Goal-yellow, Context-blue, Format-green, Examples-pink]</span>
+  <h5>How ChatGPT actually "thinks"</h5>
+  <ul>
+    <li>It's <b>autocorrect on steroids</b>: predicts the most likely <b>next token</b> (token = word-piece), over and over.</li>
+    <li><b>Prompt</b> = what you send. <b>Completion</b> = what it builds. That's the whole transaction.</li>
+    <li>It has <b>no fact library</b> — it's remembering patterns, so it can <b>hallucinate</b>: fake cases, fake stats, said with total swagger.</li>
+    <li><b>Temperature</b>: 0 = careful accountant mode · high = creative-poet mode.</li>
+  </ul>
+  <h5>G-C-F-E prompt recipe (works in every exam's "best prompt" question)</h5>
+  <ul>
+    <li><b>G</b>oal — "Rewrite this email so my landlord fixes the fan."</li>
+    <li><b>C</b>ontext — "I'm a tenant, polite but firm, rent is always on time."</li>
+    <li><b>F</b>ormat — "3 short paragraphs, subject line included."</li>
+    <li><b>E</b>xamples — "Like this tone: …"</li>
+  </ul>
+  <h5>The 4 D's — Anthropic's framework</h5>
+  <ul>
+    <li><b>Delegation</b> — pick the job: AI drafts, <b>human decides</b>.</li>
+    <li><b>Description</b> — brief it like a brilliant new intern who can't ask questions.</li>
+    <li><b>Discernment</b> — judge the work: verify facts, hunt for confident nonsense.</li>
+    <li><b>Diligence</b> — use it right: privacy, credit, no secrets pasted.</li>
+  </ul>
+  <span class="icon">[VISUAL: 4-step ladder labelled D-D-D-D, human standing on top holding "decision" flag]</span>
+  <div class="mn">🪜 MNEMONIC: "D-D-D-D: <b>D</b>ecide the job, <b>D</b>escribe the job, <b>D</b>oubt the result, <b>D</b>o the checks." <span>delegation → description → discernment → diligence</span></div>
+</div>
+
+<div class="poster">
+  <div class="k">Poster 3 of 3 · the "ethics" questions = free marks</div>
+  <h4>Don't Get Cancelled by the Ethics Questions</h4>
+  <div class="one">Layout: shield graphic in centre with 6 labelled spokes; red "NEVER" card below; green "STUDENT LOOP" flow at footer.</div>
+  <span class="icon">[VISUAL: shield with 6 spokes — Safety, Accountability, Transparency, Fairness, Privacy, Human-oversight]</span>
+  <h5>Six principles every course repeats</h5>
+  <ul>
+    <li><b>S</b>afety &amp; security — can it be misused or broken?</li>
+    <li><b>A</b>ccountability — a <b>human owns</b> the outcome, never "the AI did it".</li>
+    <li><b>T</b>ransparency — people know they're talking to AI &amp; why decisions happened.</li>
+    <li><b>F</b>airness — biased data in → biased decisions out (the résumé-screening example).</li>
+    <li><b>P</b>rivacy — no IDs, medical data, friends' secrets in the prompt box.</li>
+    <li><b>H</b>uman oversight — AI is the <b>GPS</b>, you still <b>drive</b>.</li>
+  </ul>
+  <h5>NEVER paste (exam loves this one)</h5>
+  <ul>
+    <li>Government IDs, passwords, bank info, medical reports, anyone's private photos or chats.</li>
+  </ul>
+  <h5>Student honesty loop</h5>
+  <ul>
+    <li><b>Ask → Verify → Understand → Then submit.</b></li>
+    <li>AI as <b>tutor</b> (explain, quiz, brainstorm): green ✅ · AI as <b>ghostwriter</b> (submit its words as yours): red ❌ — and check your school's rule.</li>
+  </ul>
+  <span class="icon">[VISUAL: big red ban icon over a clipboard with a robot hand]</span>
+  <div class="mn">🛡 MNEMONIC: "<b>S</b>tay <b>A</b>wake: <b>T</b>ell the truth, <b>F</b>air play, <b>P</b>rotect data, <b>H</b>uman drives." <span>S-A-T-F-P-H = the six principles</span></div>
+</div>
+
+<!-- ══════════════ 3. VIDEO SCRIPTS ══════════════ -->
+<h2><span class="no">03</span>Explainer Video Scripts</h2>
+<p class="dek">The three concepts exams love to disguise as "application questions". Each is 60–90 s, two columns, recorded-phone friendly — this also happens to be the "teach it back" step that makes it stick.</p>
+
+<div class="script">
+  <div class="head"><b>Reel 1 — "Why AI Makes Things Up (and doesn't feel bad about it)"</b><span>Concept: next-token prediction &amp; hallucination · 75 s</span></div>
+  <table class="sv">
+    <tr><th>Visuals / On-Screen Text</th><th>Voiceover</th></tr>
+    <tr><td><b>0–8 s</b> You on camera, giant caption: <b>"PARIS IS THE…"</b> typing into a chat box.</td><td class="vo">Type "Paris is the" into any AI and it finishes "capital of France." Magic? No. Autocomplete.</td></tr>
+    <tr><td><b>8–25 s</b> Screen recording: phone autocorrect predicting your next word; then side-by-side with ChatGPT typing word by word. Caption: <b>TOKEN = word-piece</b>.</td><td class="vo">These models read almost the entire internet and learned which pieces of language follow which. Every answer is the world's fanciest "next word" guess — one token at a time, stacked into an essay.</td></tr>
+    <tr><td><b>25–45 s</b> Animation: a student who read <b>every</b> book but remembers vibes, not facts. He confidently states a fake date. Caption: <b>HALLUCINATION</b>.</td><td class="vo">Here's the catch: it never stored facts — it stored <i>patterns</i>. So when it doesn't know, it doesn't shrug. It guesses, in perfect grammar. Fake court cases, fake stats, fake sources — all called <b>hallucinations</b>, and they sound exactly like the truth.</td></tr>
+    <tr><td><b>45–65 s</b> Split screen: red ❌ "Trust it" vs green ✅ "Ask → Verify → Use". Show checking one fact in a normal search.</td><td class="vo">Exam answer, and life answer: AI is the world's fastest <i>draft machine</i>, not an oracle. Use it to start, never to finish. Verify anything that matters — names, numbers, dates, quotes.</td></tr>
+    <tr><td><b>65–75 s</b> End card: <b>"Confident ≠ Correct."</b> + kit logo.</td><td class="vo">Remember two words: confident, not correct. That one line answers half the safety questions on your cert exam. Follow for the 4-word prompt recipe next.</td></tr>
+  </table>
+</div>
+
+<div class="script">
+  <div class="head"><b>Reel 2 — "The Intern Test: how to brief AI so it actually helps"</b><span>Concept: prompting (GCFE) + Delegation/Description · 80 s</span></div>
+  <table class="sv">
+    <tr><th>Visuals / On-Screen Text</th><th>Voiceover</th></tr>
+    <tr><td><b>0–10 s</b> Skit: you as boss tosses a single sticky note "WRITE SOMETHING" at a robot. Robot produces gibberish. Caption: <b>bad prompt</b>.</td><td class="vo">Most people fail AI and blame the AI. Imagine handing your new intern one word — "presentation" — and then being mad about what you get.</td></tr>
+    <tr><td><b>10–35 s</b> Whiteboard animation, colour-coded: <b>G</b>oal → <b>C</b>ontext → <b>F</b>ormat → <b>E</b>xamples, each word popping as it's spoken. Caption: <b>G-C-F-E</b>.</td><td class="vo">Brief it in four moves. <b>Goal</b>: what you want done. <b>Context</b>: who it's for, what tone, what's true. <b>Format</b>: email? table? three bullet points? And <b>Examples</b>: show one good version — examples beat paragraphs of instructions.</td></tr>
+    <tr><td><b>35–55 s</b> Split screen: same task — left side one-line prompt gets a beige answer; right side GCFE prompt gets a genuinely useful one. Caption: <b>same AI. 10× result.</b></td><td class="vo">Same model, same day, wildly different output — that difference is called prompting, and it's the actual skill these certificates test. In the exam, the "best prompt" answer is almost always the one with context and a format.</td></tr>
+    <tr><td><b>55–80 s</b> You on camera, holding steering wheel prop. Caption: <b>AI drives, you navigate.</b> End card: <b>"The 4 D's — next reel."</b></td><td class="vo">One rule on top: you're still the boss. Anthropic calls it <i>delegation</i> — AI drafts, you decide. That's the difference between using AI and being used by it. Next reel: the four D's that finish the system.</td></tr>
+  </table>
+</div>
+
+<div class="script">
+  <div class="head"><b>Reel 3 — "GPS, not a Self-Driving Car: the 4 D's + bias in 80 seconds"</b><span>Concept: discernment, diligence, bias · 80 s</span></div>
+  <table class="sv">
+    <tr><th>Visuals / On-Screen Text</th><th>Voiceover</th></tr>
+    <tr><td><b>0–10 s</b> Dash-cam footage. GPS says "turn left into the lake." You don't. Caption: <b>discernment.</b></td><td class="vo">Nobody follows GPS into a lake. But people follow AI into lakes every day. The skill with four fancy names is: don't.</td></tr>
+    <tr><td><b>10–35 s</b> Four badges slam onto screen: <b>DELEGATION · DESCRIPTION · DISCERNMENT · DILIGENCE</b>, each with a one-line icon (handshake / megaphone / magnifier / seatbelt).</td><td class="vo">Anthropic's four D's. Delegation: choose what AI does — drafts, not decisions. Description: brief it like that brilliant intern. Discernment: <i>check its work</i> — facts, sources, weirdly-specific numbers. Diligence: use it responsibly — privacy, permission, and owning the result.</td></tr>
+    <tr><td><b>35–58 s</b> Animation: robot reading 100 résumés, 95 male → learns "male = good" → rejects a qualified woman. Caption: <b>BIASED DATA → BIASED AI</b>.</td><td class="vo">Biggest exam trap in responsible AI: bias. The model isn't mean — it's a mirror. Feed it a hundred years of hiring data where men won, and it "learns" men win. The fix isn't a nicer robot; it's better data and a human in the loop — that last phrase is literally the answer to several test questions.</td></tr>
+    <tr><td><b>58–80 s</b> You on camera. Text list: <b>AI = GPS · YOU = DRIVER · CHECK THE ROAD.</b> End card: <b>All 5 certs, 5 days — link in bio.</b></td><td class="vo">So the whole philosophy: AI is a GPS. Incredible suggestions, zero liability. You keep your hands on the wheel, eyes on the road — that's diligence, that's your certificate, that's the job. Go take the free certs. I'll see you in the next one.</td></tr>
+  </table>
+</div>
+
+<!-- ══════════════ 4. QUIZ ══════════════ -->
+<h2><span class="no">04</span>Mock Practice Quiz — 10 Scenario Questions</h2>
+<p class="dek">Exam-style: situations, not definitions. No peeking — the key with full why-right-why-wrong reasoning is after Q10. Score ≥8/10 = you're ready for the real ones.</p>
+
+<div class="q"><span class="qn">Q1 · Use case</span>
+<p class="sc">Priya has 20 pages of notes due to be summarised tonight for her own revision. What is the <b>best</b> way to use an AI assistant?</p>
+<ol>
+<li><b>A</b> Paste the notes, ask for a summary, then read it against the original to check nothing is wrong or missing.</li>
+<li><b>B</b> Paste the notes and submit the summary without re-reading, since AI summaries are always accurate.</li>
+<li><b>C</b> Ask the AI to invent new notes, because it has seen more material than her textbook.</li>
+<li><b>D</b> Never use AI in any form of studying, even with permission.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q2 · Hallucination</span>
+<p class="sc">A classmate asks an AI for "3 studies that prove my project idea works." It replies with three studies with authors and years. Her teacher can't find any of them. What happened?</p>
+<ol>
+<li><b>A</b> The teacher's internet was too slow to load the studies.</li>
+<li><b>B</b> The AI hallucinated — it generated study-shaped text that follows the pattern of a citation but doesn't exist.</li>
+<li><b>C</b> The studies exist but are secret, so they're not searchable.</li>
+<li><b>D</b> The AI was hacked and replaced real links with fake ones.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q3 · Prompting</span>
+<p class="sc">Same student wants the AI to write a poster caption for her science fair. Which prompt will most likely get a <b>usable</b> result?</p>
+<ol>
+<li><b>A</b> "Caption."</li>
+<li><b>B</b> "Write the best caption ever!!!"</li>
+<li><b>C</b> "Write a 15-word poster caption for a school science fair project on plastic-eating bacteria. Audience: judges who are scientists; tone: excited but factual. Example of a caption I liked: 'Detergent that ate the ocean? Meet bacteria that eat it back.'"</li>
+<li><b>D</b> "Tell me everything you know about bacteria and then decide what I need."</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q4 · Delegation</span>
+<p class="sc">A shopkeeper uses AI to draft replies to customer emails. Following <b>Delegation</b> from the 4 D's, what should the workflow be?</p>
+<ol>
+<li><b>A</b> AI drafts → the shopkeeper reads, fixes, decides, and sends.</li>
+<li><b>B</b> AI drafts and sends automatically — faster is always better.</li>
+<li><b>C</b> The shopkeeper writes every reply; AI is never allowed to touch email.</li>
+<li><b>D</b> Customers choose whether the AI or human replies, decided by a coin flip.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q5 · Privacy / Diligence</span>
+<p class="sc">Arjun wants AI to help fill his father's tax form, which contains ID numbers and bank details. What's the responsible move?</p>
+<ol>
+<li><b>A</b> Paste everything — the AI promised it's private.</li>
+<li><b>B</b> Take photos of the ID and upload them so the AI can read the numbers accurately.</li>
+<li><b>C</b> Use AI only for <b>general questions</b> ("what typically counts as a deduction?"), keeping ID/bank numbers out of the chat entirely.</li>
+<li><b>D</b> Type everything but add "please don't store this" at the end of the prompt.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q6 · AI ⊃ ML ⊃ DL</span>
+<p class="sc">A spam filter has been shown 100,000 emails, each already labelled "spam" or "not spam," and learned the difference. Which two labels fit best?</p>
+<ol>
+<li><b>A</b> Rule-based programming; unsupervised learning.</li>
+<li><b>B</b> Machine learning; <b>supervised</b> learning.</li>
+<li><b>C</b> Deep learning only — it can't be machine learning.</li>
+<li><b>D</b> Generative AI; reinforcement learning.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q7 · Bias</span>
+<p class="sc">A company's AI hiring tool keeps rejecting qualified women. Investigation shows 92% of past hires fed to it were men. This is best described as…</p>
+<ol>
+<li><b>A</b> A virus in the hiring software.</li>
+<li><b>B</b> The model being deliberately sexist because engineers wrote sexist code.</li>
+<li><b>C</b> Bias inherited from training data — the model learned past hiring patterns, mistakes included.
+<li><b>D</b> A fairness feature working as intended.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q8 · Discernment</span>
+<p class="sc">AI helps you write an essay and includes a statistic: "73% of teens…". Which check best applies <b>Discernment</b>?</p>
+<ol>
+<li><b>A</b> Keep it — 73% is a very specific number, so it must be real.</li>
+<li><b>B</b> Delete all numbers so nothing can be wrong.</li>
+<li><b>C</b> Keep it but change it to "most teens" so it's vaguer.</li>
+<li><b>D</b> Find the original source of the statistic; if it can't be verified, don't use the claim.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q9 · Student honesty</span>
+<p class="sc">School rules say: "AI may be used for brainstorming and feedback; submitted work must be your own writing." Which student is following the rules?</p>
+<ol>
+<li><b>A</b> Meera asks AI for 5 essay angles, picks one, argues with it about her outline, then writes the essay herself and credits the brainstorming if asked.</li>
+<li><b>B</b> Ravi asks AI to write the essay, then uses another AI to rewrite it "so it sounds less like AI."</li>
+<li><b>C</b> Sam submits the AI essay unchanged — the rules are unfair, so they don't count.</li>
+<li><b>D</b> Nina copies her friend's essay, because at least a human wrote it.</li>
+</ol></div>
+
+<div class="q"><span class="qn">Q10 · When NOT to use AI</span>
+<p class="sc">For which task is a chat-style AI the <b>wrong tool</b> — where a qualified human professional is the right answer?</p>
+<ol>
+<li><b>A</b> Drafting a birthday message to a friend.</li>
+<li><b>B</b> Turning messy meeting notes into a checklist.</li>
+<li><b>C</b> Diagnosing a painful rash from a photo and choosing medication.</li>
+<li><b>D</b> Explaining what "machine learning" means with an analogy.</li>
+</ol></div>
+
+<details class="key" open><summary>🔑 Answer Key — why each right answer is right, and what each trap is selling</summary>
+
+<div class="a"><b>1 · A.</b> Draft + verify is the core loop: AI summarises (fast), you check against the source (grounded), you learn it (that was the point).
+<i>Wrong: <b>B</b> treats output as guaranteed-true — hallucination rule violated. <b>C</b> asks it to <em>invent</em> facts — GenAI creates plausible text, it doesn't know her syllabus. <b>D</b> is the opposite trap — using AI as a tutor is legitimate (see Q9).</i></div>
+
+<div class="a"><b>2 · B.</b> Classic hallucination: the model predicts <i>citation-shaped patterns</i> — author, year, journal — because that's what real citations look like. Confident, fluent, fictional.
+<i>Wrong: <b>A</b> blames the connection, not the generation. <b>C</b> invents a conspiracy where "unfindable = secret". <b>D</b> imagines a hacking story — no adversarial actor is needed for hallucination; the system does it on its own.</i></div>
+
+<div class="a"><b>3 · C.</b> G-C-F-E in the wild: Goal (write caption), Context (science fair, judges, tone), Format (15 words), Examples (a caption she liked). The example is the heaviest lifter.
+<i>Wrong: <b>A</b> gives zero information. <b>B</b> adds intensity, not instruction — enthusiasm is not context. <b>D</b> hands the AI the job of guessing what she wants; dumping knowledge ≠ briefing.</i></div>
+
+<div class="a"><b>4 · A.</b> Delegation draws the line: AI drafts, <b>human decides</b> what leaves the building. Email to a customer is a commitment by the shopkeeper, so the shopkeeper approves it.
+<i>Wrong: <b>B</b> removes human oversight — diligence failure. <b>C</b> confuses delegation with prohibition; the framework says <em>choose</em> the split, not to refuse help. <b>D</b> makes the split random and puts customers at the mercy of a coin.</i></div>
+
+<div class="a"><b>5 · C.</b> Diligence + privacy: general questions carry no secrets; the form's numbers never enter the chat. You can get the <i>knowledge</i> from AI and do the <i>sensitive data</i> part offline.
+<i>Wrong: <b>A</b> trusts a promise over policy — assume anything pasted could be seen. <b>D</b> is the "magic words" myth; a sentence in the prompt changes nothing about where data goes. <b>B</b> makes it worse — the ID photo is the most sensitive item.</i></div>
+
+<div class="a"><b>6 · B.</b> Learning from <b>labelled</b> examples = supervised <b>machine learning</b>. It may or may not be deep learning — the question gives us layers of evidence for ML, zero evidence for deep networks.
+<i>Wrong: <b>A</b> contradicts itself — rule-based = <em>not</em> learning; unsupervised needs labels absent here. <b>C</b> flips the nesting — DL is a <em>type</em> of ML, never "ML-excluding". <b>D</b> — nothing is being generated, and there's no reward loop, so not RL.</i></div>
+
+<div class="a"><b>7 · C.</b> Bias from training data: the model mirrors the pattern it was fed (men got hired) — no malice required. The standard exam fixes: better/more balanced data + <b>human in the loop</b>.</li>
+<i>Wrong: <b>A</b> externalises the fault to a virus. <b>B</b> assumes intent; bias can emerge purely from data. <b>D</b> is inverted — rejecting qualified candidates is the <em>failure</em> of fairness, not a feature.</i></div>
+
+<div class="a"><b>8 · D.</b> Discernment means the claim must survive contact with reality: find the primary source, or drop the claim. Specificity is not credibility.
+<i>Wrong: <b>A</b> is exactly the hallucination trap — oddly precise numbers are prime hallucination bait. <b>B</b> throws away the value of sourcing — verified facts are allowed! <b>C</b> launders an unverified number into a vaguer unverified claim.</i></div>
+
+<div class="a"><b>9 · A.</b> Brainstorm, outline, argue — the thinking stays hers; the rule is satisfied and the tool is used as a tutor, plus she's transparent about usage.
+<i>Wrong: <b>B</b> is submitting-AI-written work <em>plus</em> deliberate disguise — double violation. <b>C</b> substitutes a grievance for a rule; unfair ≠ void. <b>D</b> — plagiarism isn't made ethical by the plagiarist's species.</i></div>
+
+<div class="a"><b>10 · C.</b> High-stakes medical judgement needs a licensed human: AI can guess fluently from a photo and be catastrophically wrong; there's no accountability or verification loop like a doctor provides.
+<i>Wrong: <b>A</b>, <b>B</b>, <b>D</b> are all low-stakes, verifiable, human-owned tasks — exactly where AI drafting shines. The exam pattern: <b>consequence + accountability + verification</b> decide who does the job, not how smart the AI sounds.</i></div>
+</details>
+
+<div class="foot">Asset pack for the Five-Cert Kit · pairs with quiz.html (62 Qs), guide.html, mindmap.html · scenarios written to mirror Microsoft/Google/OpenAI/Anthropic assessment style (scenario + judgement), Dec 2026 · <a href="index.html" style="color:var(--gold)">back to kit</a></div>
+</div>
+</body>
+</html>

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Map · 5 Free AI Certifications</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500..700;1,9..144,500..700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg0:#0a0c10;--card:rgba(255,255,255,.035);--line:rgba(255,255,255,.09);--tx:#e8eaf0;--tx2:#9aa3b5;--tx3:#6b7488;--gold:#e8b96d;--teal:#5eead4;--rose:#fda4af;--violet:#a5b4fc;--cyan:#7dd3fc}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg0);color:var(--tx);font:15px/1.5 Inter,system-ui,sans-serif}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(55% 45% at 88% -5%,rgba(232,185,109,.08),transparent),radial-gradient(50% 45% at 5% 105%,rgba(94,234,212,.07),transparent)}
+.home{position:fixed;top:18px;left:22px;font:600 12px Inter;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);text-decoration:none;z-index:5}
+.home:hover{color:var(--gold)}
+header{padding:40px 24px 8px;max-width:980px;margin:0 auto}
+h1{font:600 32px/1.15 Fraunces;letter-spacing:-.01em}
+h1 em{font-style:italic;background:linear-gradient(92deg,var(--gold),#f4d8a8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--tx2);font-size:14px;margin:8px 0 6px;max-width:640px}
+.sub b{color:var(--gold)}
+#map{max-width:980px;margin:24px auto 80px;padding:0 24px;--indent:34px}
+.node{position:relative;padding-left:var(--indent)}
+.branch>.node-row{margin:6px 0}
+.node-row{display:inline-flex;align-items:baseline;gap:10px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;transition:border-color .12s,background .12s}
+.node-row:hover{border-color:rgba(232,185,109,.45)}
+.node-row .dot{width:9px;height:9px;border-radius:99px;flex:none;align-self:center}
+.node-row .lab{font:600 15px Inter;color:var(--tx)}
+.node-row .note{font-size:12.5px;color:var(--tx3);max-width:420px}
+.node-row .tg{font:600 11px Inter;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.l1>.node-row{background:rgba(232,185,109,.07);border-color:rgba(232,185,109,.3)}
+.l1>.node-row .lab{font:600 18px Fraunces}
+.rootrow{display:inline-flex;flex-direction:column;gap:4px;padding:20px 30px;border-radius:18px;border:1px solid rgba(232,185,109,.4);background:linear-gradient(120deg,rgba(232,185,109,.12),rgba(94,234,212,.07));margin:10px 0 22px}
+.rootrow .lab{font:600 26px Fraunces;color:var(--tx)}
+.rootrow .note{font-size:13px;color:var(--tx2)}
+.children{margin-left:14px;padding-left:18px;border-left:1px dashed rgba(255,255,255,.14)}
+.branch.closed>.children{display:none}
+.branch>.node-row::before{content:"▾";font-size:11px;color:var(--tx3);margin-right:-2px}
+.leaf>.node-row::before{content:"·";color:var(--tx3);font-weight:900}
+a.node-link{color:var(--teal);text-decoration:none;font-size:12px}
+a.node-link:hover{text-decoration:underline}
+.foot{max-width:980px;margin:0 auto 60px;padding:0 24px;font-size:12px;color:var(--tx3);border-top:1px solid var(--line);padding-top:18px}
+@media print{.children{display:block!important}.branch.closed>.children{display:block!important}}
+</style>
+</head>
+<body>
+<a class="home" href="index.html">← Kit home</a>
+<header>
+<h1>The whole syllabus on <em>one mind</em></h1>
+<p class="sub">Click any branch to fold/unfold. Five branches = exactly the five chapters of the study guide. Green links jump to the matching guide section.</p>
+</header>
+<div id="map"></div>
+<div class="foot">Mind map mirrors guide.html chapters 1–5 + the certification logistics. Print this page for a wall version (all branches print open).</div>
+<script>
+const TREE={
+ lab:"AI Fluency",note:"every idea the 5 exams test, in one tree",color:"var(--gold)",kids:[
+  {lab:"1 · The AI family tree",color:"var(--cyan)",note:"AI ⊃ ML ⊃ DL ⊃ GenAI ⊃ LLM",kids:[
+    {lab:"Nesting order",note:"Artificial Intelligence → Machine Learning → Deep Learning → Generative AI → LLMs"},
+    {lab:"Supervised",note:"labelled examples (spam filter)"},
+    {lab:"Unsupervised",note:"no labels, find structure (clusters)"},
+    {lab:"Reinforcement",note:"trial · error · reward (game AI)"},
+    {lab:"Classification vs Regression",note:"category vs number"},
+    {lab:"Data → Algorithm → Model",note:"recipe → what training produces"},
+    {lab:"Overfitting",note:"aced practice, fails new data"},
+    {lab:"Training / test split",note:"practise on one part, examine on the other"}
+  ]},
+  {lab:"2 · How GenAI works",color:"var(--teal)",note:"Google's whole course lives here",kids:[
+    {lab:"Next-token prediction",note:"autocorrect at planetary scale"},
+    {lab:"Tokens",note:"un·be·liev·able"},
+    {lab:"Transformer + attention",note:"2017 Google paper; every modern LLM"},
+    {lab:"Training vs fine-tune vs prompt tuning",note:"millions → engineering → free examples in prompt"},
+    {lab:"Hallucination",note:"confident + fluent + wrong → always verify"},
+    {lab:"Context window",note:"working memory with an edge"},
+    {lab:"Foundation model",note:"one broad model, many tasks"},
+    {lab:"Multimodal",note:"text + image + audio"},
+    {lab:"Diffusion models",note:"noise → picture, step by step"},
+    {lab:"Generative creates · traditional classifies",note:"the one-line exam answer"}
+  ]},
+  {lab:"3 · Working with AI",color:"var(--gold)",note:"Anthropic 4D + prompting craft",kids:[
+    {lab:"Delegation",note:"hand off drafts; keep judgment",kids:[
+      {lab:"Delegate",note:"summaries, flashcards, outlines, brainstorm"},
+      {lab:"Keep",note:"decisions, apologies, secrets, your voice"}
+    ]},
+    {lab:"Description",note:"G-C-F-E: Goal · Context · Format · Examples, then iterate",kids:[
+      {lab:"Be specific",note:"'do biology' fails; '10 MCQs, class-10, Thursday exam' works"}
+    ]},
+    {lab:"Discernment",note:"true? balanced? complete? would I sign it?",kids:[
+      {lab:"Confidence ≠ correctness",note:"'99% sure' is just words"},
+      {lab:"Verify citations",note:"hallucinated sources are the classic trap"}
+    ]},
+    {lab:"Diligence",note:"privacy · disclosure · ownership of output"}
+  ]},
+  {lab:"4 · Doing it right",color:"var(--rose)",note:"responsible-AI principles, all vendors agree",kids:[
+    {lab:"Fairness",note:"no group treated unfairly; bias comes from data"},
+    {lab:"Reliability & Safety",note:"works when things get weird"},
+    {lab:"Privacy & Security",note:"never type what a stranger shouldn't see"},
+    {lab:"Inclusiveness",note:"usable by all abilities"},
+    {lab:"Transparency",note:"no black boxes"},
+    {lab:"Accountability",note:"a human answers for it — always you"},
+    {lab:"Human-in-the-loop",note:"person stays on consequential steps"},
+    {lab:"Deepfakes & misinformation",note:"the misuse side of the same power"}
+  ]},
+  {lab:"5 · The five certifications",color:"var(--violet)",note:"free, one weekend, résumé-ready",kids:[
+    {lab:"① Microsoft — AI concepts",note:"~40 min · free Microsoft account · badge / Applied Skills lab"},
+    {lab:"② Google — Intro to Generative AI",note:"~45 min · skills.google course 536 · completion badge"},
+    {lab:"③ OpenAI Academy — AI Foundations",note:"~70 min · sign in w/ ChatGPT · badge at 80%+"},
+    {lab:"④ Anthropic — AI Fluency: Framework & Foundations",note:"~4 hrs · academy.claude.com · free certificate"},
+    {lab:"⑤ Anthropic — AI Fluency for Students",note:"self-paced · 4Ds applied to school"},
+    {lab:"Strategy",note:"accounts → study guide → Grand Mock 80%+ → take in order 1→5 → claim + screenshot badges"}
+  ]}
+ ]};
+const map=document.getElementById("map");
+function render(n,depth){
+ const wrap=document.createElement("div");
+ wrap.className="node "+(n.kids&&n.kids.length?(depth<=1?"branch l1 open":"branch open"):"leaf"+(depth<=1?"":" "));
+ if(n.kids&&n.kids.length)wrap.classList.add("branch");else wrap.classList.add("leaf");
+ if(depth===1)wrap.classList.add("l1");
+ const row=document.createElement("div");row.className="node-row";
+ row.innerHTML=`<span class="dot" style="background:${n.color||'var(--tx3)'}"></span><span class="lab" ${n.color&&depth<2?`style="color:${n.color}"`:""}>${n.lab}</span>${n.note?`<span class="note">${n.note}</span>`:""}`;
+ wrap.appendChild(row);
+ if(n.kids&&n.kids.length){
+  const kids=document.createElement("div");kids.className="children";
+  n.kids.forEach(k=>kids.appendChild(render(k,depth+1)));
+  wrap.appendChild(kids);
+  row.onclick=()=>wrap.classList.toggle("closed");
+ }else{row.style.cursor="default"}
+ if(depth===0){wrap.classList.remove("leaf","branch");const rr=document.createElement("div");rr.className="rootrow";rr.innerHTML=`<span class="lab">${n.lab}</span><span class="note">${n.note}</span>`;wrap.insertBefore(rr,wrap.firstChild);row.remove();}
+ return wrap;
+}
+map.appendChild(render(TREE,0));
+// open level-1 branches by default; fold deeper for calm
+document.querySelectorAll("#map .children .children .branch").forEach(b=>b.classList.add("closed"));
+</script>
+</body>
+</html>
